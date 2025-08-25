@@ -17,9 +17,7 @@ public class UserDaoHibernateImpl implements UserDao {
     private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS users (id BIGINT AUTO_INCREMENT PRIMARY KEY," +
             " name VARCHAR(255), lastname VARCHAR(255), age TINYINT)";
     private static final String DROP_TABLE = "DROP TABLE IF EXISTS users";
-    private SessionFactory sessionFactory;
-
-    public UserDaoHibernateImpl() {this.sessionFactory = new Util().getSessionFactory();}
+    private SessionFactory sessionFactory= new Util().getSessionFactory();
 
 
     @Override
@@ -50,14 +48,14 @@ public class UserDaoHibernateImpl implements UserDao {
 
     @Override
     public void saveUser(String name, String lastName, byte age) {
-        User user = new User();
-        user.setName(name);
-        user.setLastName(lastName);
-        user.setAge(age);
 
         Transaction transaction = null;
         try (Session session = sessionFactory.openSession()) {
             transaction = session.beginTransaction();
+            User user = new User();
+            user.setName(name);
+            user.setLastName(lastName);
+            user.setAge(age);
             session.save(user);
             transaction.commit();
             LOGGER.info("User с именем - " + name + " добавлен в базу данных");
